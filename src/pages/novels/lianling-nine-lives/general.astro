@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChapterReader from '../../../components/ChapterReader.astro';
+import chapterText from '../../../data/novel-text/lianling-nine-lives-02-general.txt?raw';
+
+const paragraphs = chapterText.trim().split(/\r?\n/).map((line) => line.trim()).filter(Boolean).slice(2);
+---
+
+<BaseLayout title="将军篇：洛水残阳 · 恋绫九世" description="《恋绫九世》第二章：将军篇《洛水残阳》。">
+  <ChapterReader
+    series="恋绫九世"
+    chapter="第二章 · 将军篇"
+    title="洛水残阳"
+    subtitle="她为城不退，他为她白头。"
+    paragraphs={paragraphs}
+    previous={{ href: '/novels/lianling-nine-lives/medical-immortal', label: '第一章：医仙篇 · 彼岸花开' }}
+  />
+</BaseLayout>

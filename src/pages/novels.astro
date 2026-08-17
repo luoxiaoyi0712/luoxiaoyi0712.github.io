@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { novels } from '../data/content';
+
+const coverImage = '/901ee1bf6c81800aa4b78739f73533fa828b4779.jpg';
+---
+
+<BaseLayout title="小说馆 · 绫音档案馆" description="正在连载与已经完成的故事。">
+  <section class="page-hero page-hero-novels" style={`--page-cover: url(${coverImage})`}>
+    <p class="section-kicker">B SIDE · FICTION SHELF</p>
+    <h1>小说馆</h1>
+    <p>每一个世界都从一句没有说完的话开始。</p>
+  </section>
+  <section class="section novel-listing">
+    {novels.map((novel, index) => (
+      <article class="novel-row">
+        <span>0{index + 1}</span>
+        <div><p>{novel.status} · {novel.date}</p><h2>{novel.title}</h2><h3>{novel.chapter}</h3><p>{novel.summary}</p></div>
+        <a class="text-link" href={novel.href}>进入故事 <span>→</span></a>
+      </article>
+    ))}
+  </section>
+</BaseLayout>

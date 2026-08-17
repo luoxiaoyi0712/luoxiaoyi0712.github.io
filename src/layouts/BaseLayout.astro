@@ -1,0 +1,55 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = '绫音档案馆',
+  description = '存放经验、故事与仍在生长的声音。',
+} = Astro.props;
+
+const navItems = [
+  { href: '/', label: '首页' },
+  { href: '/notes', label: '经验馆' },
+  { href: '/novels', label: '小说馆' },
+  { href: '/about', label: '关于' },
+];
+const pathname = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="绫音档案馆首页">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span>
+          <small>LING ARCHIVE</small>
+          <strong>绫音档案馆</strong>
+        </span>
+      </a>
+      <nav aria-label="主导航">
+        <ul>
+          {navItems.map((item) => (
+            <li><a href={item.href} aria-current={pathname === item.href ? 'page' : undefined}>{item.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+    <main id="main-content"><slot /></main>
+    <footer class="site-footer">
+      <p>LING ARCHIVE · 记录经验，也记录尚未写完的故事。</p>
+      <p>乐正绫相关形象仅用于非商业同人展示；素材版权归原权利人所有。</p>
+    </footer>
+  </body>
+</html>

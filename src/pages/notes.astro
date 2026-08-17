@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { notes } from '../data/content';
+---
+
+<BaseLayout title="经验馆 · 绫音档案馆" description="学习、创作与技术经验的归档。">
+  <section class="page-hero page-hero-notes">
+    <p class="section-kicker">A SIDE · FIELD NOTES</p>
+    <h1>经验馆</h1>
+    <p>写给当下的自己，也写给未来重新走到这里的你。</p>
+  </section>
+  <section class="section listing-section">
+    {notes.map((note) => (
+      <article class="listing-item">
+        <span class="note-index">{note.accent}</span>
+        <div><p>{note.category} · {note.date} · {note.readTime}</p><h2>{note.title}</h2><p>{note.summary}</p></div>
+        <a href="#" aria-label={`阅读：${note.title}`}>↗</a>
+      </article>
+    ))}
+  </section>
+</BaseLayout>

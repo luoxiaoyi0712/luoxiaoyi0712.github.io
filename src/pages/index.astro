@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { notes } from '../data/content';
+
+const heroImage = '/e84761086e061d9524573d0f3df40ad162d9cabe.jpg';
+const novelImage = '/9c127b4e9258d10900f7a3859758ccbf6c814db3.jpg';
+const musicImage = '/8a5564540923dd54e666ad5f9709b3de9c8248b2.jpg';
+---
+
+<BaseLayout>
+  <section class="hero" style={`--hero-image: url(${heroImage})`}>
+    <div class="hero-glow"></div>
+    <div class="hero-copy">
+      <p class="eyebrow">THE SOUND OF RECORDS · 2026</p>
+      <h1>把每一段<br /><em>回声</em>留在这里。</h1>
+      <p class="hero-intro">这是一个关于经验、小说与慢慢成形的世界的私人档案馆。像一张唱片，A 面写下现实，B 面留给故事。</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="/novels">翻开小说馆 <span>↗</span></a>
+        <a class="button button-quiet" href="/notes">浏览经验记录</a>
+      </div>
+    </div>
+    <p class="hero-side-note">01 / SUNSET<br />MIXTAPE</p>
+  </section>
+
+  <section class="section section-intro">
+    <p class="section-kicker">ARCHIVE INDEX</p>
+    <div class="split-heading">
+      <h2>不是信息流。<br />是一条可以回来的路。</h2>
+      <p>把零散的学习、创作与生活体验整理成能再次打开的页面；也让每一个尚未结束的故事，都拥有自己的书脊。</p>
+    </div>
+  </section>
+
+  <section class="section notes-section">
+    <div class="section-title-row">
+      <div><p class="section-kicker">A SIDE · NOTES</p><h2>最新经验</h2></div>
+      <a class="text-link" href="/notes">查看全部 <span>→</span></a>
+    </div>
+    <div class="note-grid">
+      {notes.map((note) => (
+        <article class="note-card">
+          <span class="note-index">{note.accent}</span>
+          <p>{note.category} · {note.date}</p>
+          <h3>{note.title}</h3>
+          <p class="note-summary">{note.summary}</p>
+          <span class="note-time">{note.readTime}</span>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section feature-novel">
+    <div class="feature-image"><img src={novelImage} alt="红黑色调的乐正绫插画" /></div>
+    <div class="feature-copy">
+      <p class="section-kicker">B SIDE · FICTION</p>
+      <p class="issue">SERIES 001 · 风雪夜明刀</p>
+      <h2>恋绫九世</h2>
+      <p>九次相逢，九段未竟之缘。第一章《医仙篇：彼岸花开》现已收录。</p>
+      <a class="text-link" href="/novels/lianling-nine-lives/medical-immortal">阅读第一章 <span>→</span></a>
+    </div>
+  </section>
+
+  <section class="section archive-banner">
+    <img src={musicImage} alt="在窗边弹吉他的乐正绫插画" />
+    <div><p class="section-kicker">KEEP LISTENING</p><h2>故事尚未写完，<br />下一页已经亮起。</h2><a class="button button-primary" href="/about">认识档案馆</a></div>
+  </section>
+</BaseLayout>

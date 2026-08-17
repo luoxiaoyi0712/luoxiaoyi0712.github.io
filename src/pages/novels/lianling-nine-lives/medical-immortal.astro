@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChapterReader from '../../../components/ChapterReader.astro';
+import chapterText from '../../../data/novel-text/lianling-nine-lives-01-medical-immortal.txt?raw';
+
+const paragraphs = chapterText.trim().split(/\r?\n/).map((line) => line.trim()).filter(Boolean).slice(2);
+---
+
+<BaseLayout title="医仙篇：彼岸花开 · 恋绫九世" description="《恋绫九世》第一章：医仙篇《彼岸花开》。">
+  <ChapterReader
+    series="恋绫九世"
+    chapter="第一章 · 医仙篇"
+    title="彼岸花开"
+    subtitle="她救他于将死之春，他还她以迟暮之命。"
+    paragraphs={paragraphs}
+    next={{ href: '/novels/lianling-nine-lives/general', label: '第二章：将军篇 · 洛水残阳' }}
+  />
+</BaseLayout>

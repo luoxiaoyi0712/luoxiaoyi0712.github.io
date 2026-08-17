@@ -1,0 +1,28 @@
+---
+interface Props {
+  series: string;
+  chapter: string;
+  title: string;
+  subtitle: string;
+  paragraphs: string[];
+  previous?: { href: string; label: string };
+  next?: { href: string; label: string };
+}
+
+const { series, chapter, title, subtitle, paragraphs, previous, next } = Astro.props;
+---
+
+<article class="reading-page">
+  <header class="reading-header">
+    <p class="section-kicker">{series} · {chapter}</p>
+    <h1>{title}</h1>
+    <p>{subtitle}</p>
+  </header>
+  <div class="reading-body">
+    {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  </div>
+  <nav class="chapter-nav" aria-label="章节导航">
+    {previous ? <a href={previous.href}>← {previous.label}</a> : <a href="/novels">← 返回小说馆</a>}
+    {next ? <a href={next.href}>{next.label} →</a> : <span>下一章：未完待续</span>}
+  </nav>
+</article>
